@@ -6,6 +6,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { FontAwesome6 } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
+import * as WeChat from 'expo-wechat';
+// import * as QQ from 'react-native-qq';
 import styles from './styles';
 
 interface LoginFormData {
@@ -29,6 +31,32 @@ const LoginRegisterScreen: React.FC = () => {
   
   // 标签状态
   const [activeTab, setActiveTab] = useState<TabType>('login');
+
+  // 微信登录
+  const loginWithWechat = async () => {
+    try {
+      await WeChat.registerApp('wx1234567890abcdef'); // 假数据
+      const authResult = await WeChat.sendAuthRequest('snsapi_userinfo', 'wechat_login_state');
+      console.log('WeChat auth result:', authResult);
+      showToastMessage('微信登录成功');
+    } catch (error) {
+      console.error('WeChat login error:', error);
+      showToastMessage('微信登录失败');
+    }
+  };
+
+  // // QQ登录
+  // const loginWithQQ = async () => {
+  //   try {
+  //     await QQ.registerApp('123456789'); // 假数据
+  //     const authResult = await QQ.login();
+  //     console.log('QQ auth result:', authResult);
+  //     showToastMessage('QQ登录成功');
+  //   } catch (error) {
+  //     console.error('QQ login error:', error);
+  //     showToastMessage('QQ登录失败');
+  //   }
+  // };
   
   // 登录方式状态
   const [loginMode, setLoginMode] = useState<LoginMode>('password');
@@ -245,7 +273,8 @@ const LoginRegisterScreen: React.FC = () => {
   };
 
   const handleWechatLogin = () => {
-    showToastMessage('微信登录功能开发中');
+    // showToastMessage('微信登录功能开发中');
+    loginWithWechat();
   };
 
   const handleQQLogin = () => {
